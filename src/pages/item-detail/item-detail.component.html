@@ -1,0 +1,77 @@
+<main class="product-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li>{{ product()?.category }}</li>
+    </ol>
+  </nav>
+
+  <div class="product-layout">
+    <section class="product-gallery" aria-label="Product Images">
+      <div class="image-wrapper">
+        <img
+          [src]="product()?.image"
+          [alt]="product()?.name + ' with a distinct, premium style structure.'"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <section
+      class="product-info"
+      [attr.aria-labelledby]="'product-title-' + product()?.id"
+    >
+      <header>
+        <h1 [id]="'product-title-' + product()?.id">{{ product()?.name }}</h1>
+        <p class="price">
+          <span class="sr-only">Price:</span>
+          {{ product()?.price | currency: "USD" : "symbol" : "1.2-2" }}
+        </p>
+      </header>
+
+      <p class="description">{{ product()?.description }}</p>
+      <app-badge [inStock]="product()?.inStock || false" />
+      <div class="purchase-sec">
+        @if (product()?.inStock) {
+          <div class="quantity-selector">
+            <label [for]="'qty-' + product()?.id" class="sr-only"
+              >Quantity</label
+            >
+
+            <button
+              type="button"
+              class="btn-qty"
+              (click)="decreaseQty()"
+              [disabled]="quantity.value <= 1"
+              aria-label="Decrease quantity"
+            >
+              <span aria-hidden="true">&minus;</span>
+            </button>
+
+            <input
+              type="number"
+              [formControl]="quantity"
+              [id]="'qty-' + product()?.id"
+              min="1"
+              [max]="product()?.stockCount || 1"
+            />
+
+            <button
+              type="button"
+              class="btn-qty"
+              [disabled]="quantity.value >= (product()?.stockCount ?? 0)"
+              aria-label="Increase quantity"
+              (click)="increaseQty()"
+            >
+              <span aria-hidden="true">&plus;</span>
+            </button>
+          </div>
+        }
+
+        <button [disabled]="!product()?.inStock" class="primary-button">
+          Add to Cart
+        </button>
+      </div>
+    </section>
+  </div>
+</main>

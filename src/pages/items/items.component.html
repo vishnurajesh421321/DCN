@@ -1,0 +1,27 @@
+<!-- IMPLEMENT LIST OF ITEMS -->
+<main class="products-page">
+    <header class="products-header">
+        <h1>Products</h1>
+        <div class="filter-section">
+            <div class="search-container">
+                <img src="assets/images/search-icon.svg" class="search-icon" alt="Search" />
+
+                <input [formControl]="filter" type="text" placeholder="Filter by name" />
+            </div>
+            <label class="custom-checkbox-container">
+                <input [formControl]="inStockOnly" type="checkbox" />
+                <span class="checkmark"></span>
+                <span class="label-text">In-stock only</span>
+            </label>
+        </div>
+    </header>
+    <section>
+        <ul class="product-list">
+            @for(product of products(); track product.id) {
+                <li>
+                    <app-product-card [product]="product"></app-product-card>
+                </li>
+            }
+        </ul>
+    </section>
+</main>

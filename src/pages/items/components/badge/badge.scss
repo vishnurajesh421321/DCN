@@ -1,0 +1,20 @@
+.stock-badge {
+  bottom: 10px;
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+
+  border-radius: 999px;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+
+}
+.in-stock {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+.out-stock {
+  background-color: #FCEEEE;
+  color: #D9534F;
+}

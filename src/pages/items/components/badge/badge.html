@@ -1,0 +1,11 @@
+<div [ngClass]="inStock() ? 'in-stock': 'out-stock'" class="stock-badge" aria-label="Product is in stock">
+
+    @if (inStock()) {
+        <span aria-hidden="true">+</span>
+        In Stock
+
+    } @else {
+        <span aria-hidden="true">-</span>
+        Out of Stock
+    }
+</div>

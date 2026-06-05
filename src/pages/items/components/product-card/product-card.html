@@ -1,0 +1,30 @@
+<article class="product-card" aria-labelledby="product-title">
+  <div class="product-media">
+    <img [src]="product().image" [alt]="product().name" class="product-image" />
+    @if (product().inStock) {
+    <div class="badge-container">
+      <app-badge [inStock]="product().inStock"></app-badge>
+    </div>
+    }
+  </div>
+
+  <div class="product-content">
+    <h2 class="product-title">{{product().name}}</h2>
+
+    <p id="product-category" class="product-category">{{product().category}}</p>
+
+    <p class="product-price" aria-label="Price 79 dollars and 99 cents">
+      $ {{product().price}}
+    </p>
+
+    @if (product().inStock) {
+    <p class="product-status">{{product().stockCount}} Left in Stock</p>
+    } @else {
+    <app-badge [inStock]="product().inStock"></app-badge>
+    }
+
+    <a routerLink="/items/{{product().id}}" class="primary-button">
+      View Details
+    </a>
+  </div>
+</article>

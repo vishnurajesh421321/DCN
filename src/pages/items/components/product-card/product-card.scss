@@ -1,0 +1,95 @@
+@use "mixins";
+@use "variables";
+
+.product-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid variables.$color-border;
+  border-radius: 12px;
+  height: auto;
+  background-color: #fff;
+  box-shadow: variables.$primary-shadow;
+  align-items: stretch;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    transform: scale(1.01);
+    box-shadow: variables.$primary-shadow;
+  }
+  @include mixins.break-to-tablet {
+    display: flex;
+    height: 250px;
+  }
+}
+
+.product-media {
+  position: relative;
+  width: 100%;
+  background-color: #f8fafc;
+  overflow: hidden;
+  img {
+    width: 100%;
+  }
+  @include mixins.break-to-tablet {
+    width: 40%;
+  }
+}
+
+.badge-container {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.product-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  app-badge {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  @include mixins.break-to-tablet {
+    width: 60%;
+    margin-bottom: 0;
+    margin-top: 1rem;
+  }
+}
+
+.product-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: variables.$color-text-main;
+}
+
+.product-category {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: variables.$color-text-muted;
+}
+
+.product-price {
+  margin: 0.8rem 0;
+
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: variables.$color-text-main;
+}
+
+.product-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin-bottom: 1.5rem;
+
+  color: variables.$color-text-muted;
+  font-size: 0.95rem;
+}
+
+.primary-button {
+  margin-top: auto;
+}
